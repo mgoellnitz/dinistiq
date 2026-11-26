@@ -25,6 +25,7 @@ import java.lang.reflect.Modifier;
 import java.net.URI;
 import java.net.URL;
 import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Enumeration;
 import java.util.HashSet;
@@ -162,7 +163,7 @@ public class SimpleClassResolver implements ClassResolver {
         LOG.debug("() url # {}", urls.size());
         for (URL u : urls) {
             try {
-                String path = URLDecoder.decode(u.getPath(), "UTF-8");
+                String path = URLDecoder.decode(u.getPath(), StandardCharsets.UTF_8);
                 LOG.info("(): path {}", path);
                 if (path.endsWith(".jar")) {
                     LOG.info("(): scanning jar {}", path);
