@@ -59,12 +59,12 @@ configurations {
 }
 
 lombok {
-  version = "1.18.46"
+  version = "1.18.48"
   sha256 = ""
 }
 
 dependencies {
-  implementation 'org.slf4j:slf4j-api:2.0.18'
+  implementation 'org.slf4j:slf4j-api:2.0.20'
   implementation 'jakarta.inject:jakarta.inject-api:2.0.1'
   implementation 'jakarta.annotation:jakarta.annotation-api:3.0.0'
 
@@ -73,13 +73,13 @@ dependencies {
   testImplementation 'jakarta.servlet:jakarta.servlet-api:6.1.0'
   testImplementation 'org.testng:testng:7.12.0'
   // Some servlet API elements
-  testImplementation 'org.mockito:mockito-core:5.23.0'
+  testImplementation 'org.mockito:mockito-core:5.24.0'
   // integrate tck into unit tests
   testImplementation 'jakarta.inject:jakarta.inject-tck:2.0.1'
   // inject-tck introduces a vulnerability, which needs this dependency override:
   testImplementation 'junit:junit:4.13.2'
   // tests are logging at debug level through special logback.xml
-  testRuntimeOnly 'ch.qos.logback:logback-classic:1.6.3'
+  testRuntimeOnly 'ch.qos.logback:logback-classic:1.6.8'
 }
 
 pmd {
@@ -108,7 +108,7 @@ jacocoTestReport {
 }
 
 jacoco {
-  toolVersion = '0.8.15'
+  toolVersion = '0.8.16'
 }
 
 // Triggers some unit test elements
