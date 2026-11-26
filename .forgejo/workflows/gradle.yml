@@ -34,7 +34,7 @@ on:
 jobs:
   build:
 
-    runs-on: provocon
+    runs-on: codeberg-small
     container:
       image: debian:stable-slim
 
@@ -43,10 +43,10 @@ jobs:
       run: apt update ; apt install -yq gnupg nodejs
 
     - name: Checkout repository
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
 
     - name: Set up JDK 17
-      uses: https://github.com/actions/setup-java@v5
+      uses: https://github.com/actions/setup-java@v6
       with:
         java-version: '17'
         distribution: 'temurin'
