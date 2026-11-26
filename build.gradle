@@ -85,7 +85,7 @@ dependencies {
 pmd {
   ruleSets = []
   ruleSetFiles = files('pmd.xml')
-  toolVersion = '7.22.0'
+  toolVersion = '7.28.0'
 }
 
 test {
@@ -94,8 +94,8 @@ test {
 }
 
 audit {
-  // PMD still references this one - so please update PMD once it is possible
-  ignore = [ 'com.beust:jcommander:1.48' ]
+  // PMD references this one with version 7.28
+  ignore = [ 'org.ow2.asm:asm:9.10.1' ]
   user   = "$ossindexUser"
   token  = "$ossindexToken"
 }

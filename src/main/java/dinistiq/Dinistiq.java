@@ -56,8 +56,8 @@ import org.slf4j.LoggerFactory;
 /**
  * The dinistiq main class.
  *
- * By instanciating this class the bean creation and injection process will be 
- * started. Subsequent calls to the API methods support retrieval of the 
+ * By instanciating this class the bean creation and injection process will be
+ * started. Subsequent calls to the API methods support retrieval of the
  * singleton beans according to type, annotation, or type and annotation.
  */
 public class Dinistiq {
@@ -1038,7 +1038,7 @@ public class Dinistiq {
                     } else {
                         boolean setType = className.startsWith(SET_TYPE);
                         if ((setType||className.startsWith(LIST_TYPE))&&(idx>0)) {
-                            String values[] = getReferenceValue(className.substring(idx+1, className.length()-1)).toString().split(",");
+                            String[] values = getReferenceValue(className.substring(idx+1, className.length()-1)).toString().split(",");
                             Collection<String> instance = setType ? new HashSet<>(Arrays.asList(values)) : Arrays.asList(values);
                             LOG.debug("() collection {} (set {}): {}", key, setType, instance);
                             beans.put(key, instance);
